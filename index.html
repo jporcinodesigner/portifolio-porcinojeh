@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jeh Porcino | Front-End, UX Design & Automação</title>
+<link rel="icon" type="image/png" href="topo-site.png" />
+<link rel="shortcut icon" type="image/png" href="topo-site.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EV46NH27RJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EV46NH27RJ');
+</script>
+
+<style>
+/* ── RESET E ESTILOS GERAIS ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: #000; color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; padding-top: 70px; }
+img { display: block; max-width: 100%; height: auto; }
+section { padding: 60px 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+
+/* ── HEADER ── */
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 999; background: rgba(0,0,0,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.nav-container { max-width: 1200px; margin: 0 auto; padding: 15px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.logo { font-size: 1.1rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+nav ul { display: flex; list-style: none; gap: 12px; flex-wrap: wrap; justify-content: center; }
+nav a { font-size: 0.75rem; color: #a3a3a3; text-transform: uppercase; text-decoration: none; font-weight: 500; }
+nav a:hover { color: #fff; }
+
+/* ── HOME ── */
+.hero { min-height: calc(60vh - 70px); display: flex; justify-content: center; align-items: center; }
+.hero img { max-width: 80%; margin: 0 auto; }
+
+/* ── SOBRE ── */
+.section-tag { font-size: 0.75rem; color: #a3a3a3; text-transform: uppercase; margin-bottom: 12px; display: block; }
+.section-title { font-size: 2rem; margin-bottom: 24px; }
+.about-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+.about-text p { font-size: 1rem; line-height: 1.6; color: #e5e5e5; margin-bottom: 16px; }
+.about-grid img { width: 100%; border-radius: 8px; }
+
+/* ── SOLUÇÕES ── */
+.solutions-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.sol-card { background: #0a0a0a; padding: 28px 24px; border-radius: 16px; border: 1px solid #1a1a1a; text-align: left; transition: transform 0.3s, border-color 0.3s; }
+.sol-card:hover { transform: translateY(-4px); border-color: #333; }
+.sol-card i { font-size: 1.8rem; color: #fff; margin-bottom: 14px; display: inline-block; }
+.sol-card h3 { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 12px; }
+.sol-list { list-style: none; display: flex; flex-direction: column; gap: 8px; color: #b3b3b3; font-size: 0.9rem; }
+.sol-list li { display: flex; align-items: center; gap: 8px; }
+.sol-list li::before { content: "→"; color: #fff; font-weight: 600; }
+
+/* ── CASES FIXOS EM GRADE (MOBILE FIRST) ── */
+.cases-subblock { margin-top: 36px; }
+.cases-subblock:first-of-type { margin-top: 0; }
+.cases-subtitle { font-size: 1.15rem; font-weight: 700; color: #e5e5e5; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid #1a1a1a; }
+
+.cases-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.case-card { background: #0a0a0a; border: 1px solid #1a1a1a; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s, border-color 0.25s; cursor: pointer; text-align: left; color: #fff; width: 100%; font-family: inherit; }
+.case-card:hover { transform: translateY(-4px); border-color: #3a3a3a; }
+.case-thumb { width: 100%; aspect-ratio: 16 / 10; background: #111; overflow: hidden; }
+.case-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.case-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; }
+.case-tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: #a3a3a3; font-weight: 600; }
+.case-title { font-size: 1.05rem; font-weight: 700; color: #fff; word-break: break-word; }
+.case-desc { font-size: 0.88rem; color: #b3b3b3; line-height: 1.5; }
+.case-cta { margin-top: 6px; font-size: 0.85rem; font-weight: 600; color: #fff; display: inline-flex; align-items: center; gap: 6px; }
+
+/* ── EXPANSÃO DE PÁGINA (SITES E AUTOMAÇÕES) ── */
+.page-expansion { display: none; margin-top: 28px; background: #070707; border: 1px solid #2b2b2b; border-radius: 18px; padding: 22px; }
+.page-expansion.open { display: block; }
+.expansion-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 16px; margin-bottom: 22px; border-bottom: 1px solid #1e1e1e; }
+.expansion-title { font-size: 1.45rem; font-weight: 800; color: #fff; }
+.expansion-close { background: #141414; color: #fff; border: 1px solid #333; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.85rem; font-family: inherit; }
+.expansion-close:hover { background: #222; }
+
+.expansion-stack { display: flex; flex-direction: column; gap: 24px; max-width: 860px; margin: 0 auto; }
+.top-visual-card { background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+.interactive-stage { position: relative; background: #050505; border: 1px solid #262626; border-radius: 14px; padding: 12px; cursor: pointer; transition: border-color 0.25s; }
+.interactive-stage:hover { border-color: #666; }
+.interactive-stage img { width: 100%; border-radius: 10px; }
+.click-badge { margin-top: 12px; background: #141414; border: 1px dashed #3a3a3a; color: #e5e5e5; font-size: 0.85rem; padding: 10px 14px; border-radius: 10px; text-align: center; font-weight: 600; }
+.stack-reveal { display: none; grid-template-columns: 1fr; gap: 10px; }
+.stack-reveal.open { display: grid; }
+.stack-item { background: #111; border: 1px solid #242424; border-radius: 10px; padding: 12px 14px; font-size: 0.9rem; color: #e5e5e5; line-height: 1.5; }
+
+.bottom-visual-card { background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 18px; }
+.bottom-visual-card img { width: 100%; border-radius: 10px; }
+.pain-box { background: #111; border-left: 3px solid #fff; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.pain-box h4 { font-size: 1.05rem; font-weight: 700; color: #fff; }
+.pain-box p { font-size: 0.93rem; color: #d4d4d4; line-height: 1.6; }
+
+/* ── MODAL DE 2 VISÕES (DESIGN GRÁFICO) ── */
+.case-modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(8px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+.case-modal-backdrop.open { display: flex; }
+.case-modal { background: #0a0a0a; border: 1px solid #262626; border-radius: 16px; width: 100%; max-width: 820px; max-height: 90vh; overflow-y: auto; padding: 20px; position: relative; }
+.modal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.modal-title { font-size: 1.15rem; font-weight: 700; color: #fff; word-break: break-word; }
+.modal-close { background: #141414; color: #fff; border: 1px solid #2a2a2a; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; flex-shrink: 0; }
+.modal-close:hover { background: #222; }
+
+.view-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+.view-btn { padding: 12px; border-radius: 10px; border: 1px solid #242424; background: #111; color: #b3b3b3; font-weight: 600; font-size: 0.85rem; cursor: pointer; font-family: inherit; transition: all 0.2s; }
+.view-btn.active { background: #fff; color: #000; border-color: #fff; }
+
+.view-panel { display: none; }
+.view-panel.active { display: block; }
+
+.blueprint-box { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.blueprint-center { background: #050505; border: 1px solid #222; border-radius: 14px; padding: 14px; max-width: 340px; width: 100%; transition: transform 0.25s, border-color 0.25s; }
+.blueprint-center img { width: 100%; border-radius: 8px; }
+.arrows-list { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; }
+.arrow-item { background: #111; border: 1px solid #222; border-radius: 10px; padding: 12px 14px; display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; color: #e5e5e5; transition: border-color 0.2s, transform 0.2s; }
+.arrow-pin { color: #fff; font-weight: 800; flex-shrink: 0; }
+
+.detail-box { display: flex; flex-direction: column; gap: 16px; }
+.detail-img-wrap { background: #050505; border: 1px solid #222; border-radius: 12px; padding: 10px; }
+.detail-img-wrap img { width: 100%; border-radius: 8px; }
+.pain-card { background: #111; border-left: 3px solid #fff; border-radius: 10px; padding: 16px; }
+.pain-card h5 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; color: #fff; }
+.pain-card p { font-size: 0.92rem; line-height: 1.55; color: #d4d4d4; }
+
+/* ── CONTATO ── */
+.contact-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+.contact-grid p { font-size: 1rem; color: #a3a3a3; }
+input, textarea { width: 100%; padding: 16px; margin-bottom: 15px; background: #0a0a0a; border: 1px solid #1a1a1a; color: #fff; border-radius: 8px; font-family: inherit; }
+.submit-btn { background: #fff; color: #000; padding: 16px; border: none; cursor: pointer; width: 100%; font-weight: bold; border-radius: 8px; transition: background 0.3s; }
+.submit-btn:hover { background: #e3e3e3; }
+
+/* ── RESPONSIVIDADE (TABLET/DESKTOP) ── */
+@media (min-width: 768px) {
+    body { padding-top: 80px; }
+    section { padding: 100px 20px; }
+
+    .nav-container { flex-direction: row; justify-content: space-between; padding: 20px; }
+    .logo { font-size: 1.15rem; }
+    nav ul { gap: 32px; }
+    nav a { font-size: 0.85rem; }
+
+    .hero { min-height: calc(100vh - 80px); }
+    .hero img { max-width: 100%; }
+
+    .section-title { font-size: 2.5rem; margin-bottom: 36px; }
+
+    .about-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+    .about-text p { font-size: 1.05rem; }
+
+    .solutions-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .cases-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .stack-reveal.open { grid-template-columns: 1fr 1fr; }
+
+    .arrows-list { grid-template-columns: repeat(2, 1fr); }
+    .blueprint-center:hover { transform: scale(1.02); border-color: #555; }
+    .arrow-item:hover { border-color: #555; transform: translateY(-2px); }
+
+    .contact-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+}
+
+@media (min-width: 1024px) {
+    .cases-grid { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">JEH PORCINO</div>
+    <nav><ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">Sobre</a></li>
+      <li><a href="#solutions">Soluções</a></li>
+      <li><a href="#cases">Cases</a></li>
+      <li><a href="#contact">Contato</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <img src="imagens/logo-oficial-jeh.webp" alt="Logo">
+</section>
+
+<section id="about">
+  <div class="container">
+    <span class="section-tag">01 / HISTÓRIA</span>
+    <h2 class="section-title">Sobre Mim</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Sou Designer Gráfica e Programadora Front-End, com foco na criação de sites estáticos e soluções visuais ágeis. Minha jornada profissional começou no Turismo — minha grande paixão por anos —, mas a vida me desafiou a encontrar novos caminhos quando passei por uma perda visual.</p>
+        <p>Foi nessa reinvenção que descobri meu lugar no design e na tecnologia. Hoje, como freelancer, uno o olhar estético do design à precisão do código, transformando ideias em experiências digitais completas, acessíveis e de alta performance. Prova de que, com resiliência e criatividade, não existem limites para o que podemos construir.</p>
+      </div>
+      <img src="imagens/quem-sou-eu.webp" alt="Foto">
+    </div>
+  </div>
+</section>
+
+<section id="solutions">
+  <div class="container">
+    <span class="section-tag">02 / ESPECIALIDADES</span>
+    <h2 class="section-title">Soluções</h2>
+    <div class="solutions-grid">
+      <div class="sol-card">
+        <i class="fa-solid fa-code"></i>
+        <h3>Front-End & Web</h3>
+        <ul class="sol-list">
+          <li>Sites estáticos e responsivos (mobile-first)</li>
+          <li>Landing pages e catálogos digitais</li>
+          <li>HTML5, CSS3, JavaScript e SEO técnico</li>
+          <li>Integração com Supabase e planilhas</li>
+        </ul>
+      </div>
+
+      <div class="sol-card">
+        <i class="fa-solid fa-compass-drafting"></i>
+        <h3>UX Design & UI</h3>
+        <ul class="sol-list">
+          <li>Jornadas simples e foco em conversão</li>
+          <li>Hierarquia visual, contraste e legibilidade</li>
+          <li>Fluxos diretos para pedido e contato</li>
+          <li>Prototipação rápida com apoio de IA</li>
+        </ul>
+      </div>
+
+      <div class="sol-card">
+        <i class="fa-solid fa-robot"></i>
+        <h3>Automação & Design</h3>
+        <ul class="sol-list">
+          <li>Scripts e painéis em Python (Streamlit)</li>
+          <li>Automação de fluxos e atendimento com IA</li>
+          <li>Identidades visuais, logos e cardápios</li>
+          <li>Materiais gráficos e criativos digitais</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="container">
+    <span class="section-tag">03 / PROJETOS & ENTREGAS</span>
+    <h2 class="section-title">Cases</h2>
+
+    <div class="cases-subblock">
+      <h3 class="cases-subtitle">Sites, Sistemas & Automação</h3>
+      <div class="cases-grid">
+
+        <button type="button" class="case-card" onclick="openPageExpansion('keka')">
+          <div class="case-thumb">
+            <img src="imagens/keka=gourmet1.webp" alt="Keka Gourmet">
+          </div>
+          <div class="case-body">
+            <div>
+              <span class="case-tag">Projeto Real • Front-End & UX</span>
+              <h4 class="case-title">Keka Gourmet</h4>
+              <p class="case-desc">Catálogo mobile-first de geladinhos gourmet artesanais com sabores e regras de encomenda.</p>
+            </div>
+            <span class="case-cta">Expandir detalhes do case <span>→</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="case-card" onclick="openPageExpansion('zap')">
+          <div class="case-thumb">
+            <img src="imagens/zap-automation2.webp" alt="ZApp Automation com IA">
+          </div>
+          <div class="case-body">
+            <div>
+              <span class="case-tag">Python • Streamlit & IA</span>
+              <h4 class="case-title">ZApp Automation com IA</h4>
+              <p class="case-desc">Painel para reativação de clientes via CSV, atendimento com IA e base de conhecimento.</p>
+            </div>
+            <span class="case-cta">Expandir detalhes do case <span>→</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="case-card" onclick="openPageExpansion('velox')">
+          <div class="case-thumb">
+            <img src="imagens/velox2.webp" alt="Veloza Express">
+          </div>
+          <div class="case-body">
+            <div>
+              <span class="case-tag">MVP Funcional • E-commerce</span>
+              <h4 class="case-title">Veloza Express</h4>
+              <p class="case-desc">Oferta direta com envio expresso e formulário de pedido sem complicação.</p>
+            </div>
+            <span class="case-cta">Expandir detalhes do case <span>→</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="case-card" onclick="openPageExpansion('lshop')">
+          <div class="case-thumb">
+            <img src="imagens/lshop-br1.webp" alt="LSHOP Brasil">
+          </div>
+          <div class="case-body">
+            <div>
+              <span class="case-tag">Vitrine & SEO • Catálogo</span>
+              <h4 class="case-title">LSHOP Brasil</h4>
+              <p class="case-desc">Loja/catálogo organizado por coleções e categorias com preços e foco em SEO.</p>
+            </div>
+            <span class="case-cta">Expandir detalhes do case <span>→</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="case-card" onclick="openPageExpansion('guia')">
+          <div class="case-thumb">
+            <img src="imagens/guia=zl1.webp" alt="Guia da Região — Zona Leste CG">
+          </div>
+          <div class="case-body">
+            <div>
+              <span class="case-tag">Diretório Local • Front-End & Dados</span>
+              <h4 class="case-title">Guia da Região — Zona Leste CG</h4>
+              <p class="case-desc">Guia regional de vagas, imóveis, serviços, gastronomia e informativos da Zona Leste CG.</p>
+            </div>
+            <span class="case-cta">Expandir detalhes do case <span>→</span></span>
+          </div>
+        </button>
+
+      </div>
+
+      <!-- ÁREA EXPANSÍVEL NA PRÓPRIA PÁGINA PARA OS 5 PROJETOS ACIMA -->
+      <div class="page-expansion" id="pageExpansionBox" aria-live="polite">
+        <div class="expansion-header">
+          <h3 class="expansion-title" id="expansionTitle">Projeto</h3>
+          <button type="button" class="expansion-close" onclick="closePageExpansion()">✕ Fechar expansão</button>
+        </div>
+
+        <div class="expansion-stack">
+          <!-- IMAGEM SUPERIOR: CLIQUE PARA VER COMO FOI CONSTRUÍDO -->
+          <div class="top-visual-card">
+            <div class="interactive-stage" onclick="toggleExpansionStack()">
+              <img id="expansionTopImg" src="" alt="Imagem superior do projeto">
+              <div class="click-badge" id="expansionBadge">
+                Toque / clique na imagem para ver como foi construído ↓
+              </div>
+            </div>
+            <div class="stack-reveal" id="expansionStackReveal"></div>
+          </div>
+
+          <!-- IMAGEM INFERIOR + CAIXINHA COM A DOR RESOLVIDA -->
+          <div class="bottom-visual-card">
+            <img id="expansionBottomImg" src="" alt="Imagem inferior do projeto">
+            <div class="pain-box">
+              <h4>Dor que este projeto resolve</h4>
+              <p id="expansionContext"></p>
+              <p id="expansionProblem"></p>
+              <p id="expansionSolution"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cases-subblock">
+      <h3 class="cases-subtitle">Design Gráfico — Logos, Cardápios & Materiais</h3>
+      <div class="cases-grid">
+
+        <button type="button" class="case-card" onclick="openCaseModal('design1')">
+          <div class="case-thumb">
+            <img src="imagens/CASES-DESIGNE-1.webp" alt="Logos, Cardápios e Materiais Gráficos">
+          </div>
+          <div class="case-body">
+            <div>
+              <span class="case-tag">Design Gráfico • Logos & Cardápios</span>
+              <h4 class="case-title">Logos, Cardápios &amp; Materiais Gráficos</h4>
+              <p class="case-desc">Acesso aos logos, cardápios e materiais gráficos desenvolvidos para marcas e negócios.</p>
+            </div>
+            <span class="case-cta">Ver logos, cardápios e detalhes <span>→</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="case-card" onclick="openCaseModal('design2')">
+          <div class="case-thumb">
+            <img src="imagens/CASES-DESIGNE-2.webp" alt="Identidade & Peças Visuais">
+          </div>
+          <div class="case-body">
+            <div>
+              <span class="case-tag">Design Gráfico • Identidade & Peças</span>
+              <h4 class="case-title">Identidade &amp; Peças Visuais</h4>
+              <p class="case-desc">Composição visual com hierarquia, contraste e apresentação de identidade/materiais.</p>
+            </div>
+            <span class="case-cta">Expandir design (2 visões) <span>→</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="case-card" onclick="openCaseModal('design3')">
+          <div class="case-thumb">
+            <img src="imagens/CASES-DESIGNE-3.webp" alt="Criação Visual & Divulgação">
+          </div>
+          <div class="case-body">
+            <div>
+              <span class="case-tag">Design Gráfico • Criação Visual</span>
+              <h4 class="case-title">Criação Visual &amp; Divulgação</h4>
+              <p class="case-desc">Peças gráficas voltadas à clareza de comunicação e leitura rápida no mobile.</p>
+            </div>
+            <span class="case-cta">Expandir design (2 visões) <span>→</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="case-card" onclick="openCaseModal('design4')">
+          <div class="case-thumb">
+            <img src="imagens/CASES-DESIGNE-4.webp" alt="Direção de Arte & Interface">
+          </div>
+          <div class="case-body">
+            <div>
+              <span class="case-tag">Design Gráfico • Direção de Arte</span>
+              <h4 class="case-title">Direção de Arte &amp; Interface</h4>
+              <p class="case-desc">Estudo e aplicação visual alinhando identidade, tipografia e ritmo de leitura.</p>
+            </div>
+            <span class="case-cta">Expandir design (2 visões) <span>→</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="case-card" onclick="openCaseModal('design5')">
+          <div class="case-thumb">
+            <img src="imagens/CASES-DESIGNE-5.webp" alt="Cardápios & Materiais Promocionais">
+          </div>
+          <div class="case-body">
+            <div>
+              <span class="case-tag">Design Gráfico • Materiais & Cardápios</span>
+              <h4 class="case-title">Cardápios &amp; Materiais Promocionais</h4>
+              <p class="case-desc">Materiais gráficos pensados para destacar ofertas, cardápios e identidade do cliente.</p>
+            </div>
+            <span class="case-cta">Expandir design (2 visões) <span>→</span></span>
+          </div>
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODAL EXPANSÍVEL COM 2 VISÕES (DESIGN GRÁFICO) -->
+<div class="case-modal-backdrop" id="caseModalBackdrop" onclick="handleBackdropClick(event)">
+  <div class="case-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-top">
+      <h3 class="modal-title" id="modalTitle">Projeto</h3>
+      <button type="button" class="modal-close" onclick="closeCaseModal()" aria-label="Fechar">✕</button>
+    </div>
+
+    <div class="view-switch">
+      <button type="button" class="view-btn active" id="btnView1" onclick="switchView(1)">
+        1. Logo &amp; Como Foi Construído
+      </button>
+      <button type="button" class="view-btn" id="btnView2" onclick="switchView(2)">
+        2. Detalhes &amp; Dor Resolvida
+      </button>
+    </div>
+
+    <div class="view-panel active" id="viewPanel1">
+      <div class="blueprint-box">
+        <div class="blueprint-center">
+          <img id="modalLogoImg" src="" alt="Logo / Identidade do Projeto">
+        </div>
+        <div class="arrows-list" id="modalArrowsList"></div>
+      </div>
+    </div>
+
+    <div class="view-panel" id="viewPanel2">
+      <div class="detail-box">
+        <div class="detail-img-wrap">
+          <img id="modalDetailImg" src="" alt="Detalhes e Capturas do Projeto">
+        </div>
+        <div class="pain-card">
+          <h5>Dor que este projeto resolve</h5>
+          <p id="modalPainText"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Contato</h2>
+    <div class="contact-grid">
+      <p>Preencha o formulário para iniciarmos um projeto.</p>
+      <form id="contactForm">
+        <input type="text" name="Name" placeholder="Seu Nome" required>
+        <input type="email" name="Email" placeholder="Seu E-mail" required>
+        <textarea name="Message" placeholder="Como posso te ajudar?" required></textarea>
+        <button type="submit" class="submit-btn">Enviar</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+const WEB_AUTO_CASES = {
+  keka: {
+    title: "Keka Gourmet",
+    topImg: "imagens/keka=gourmet1.webp",
+    bottomImg: "imagens/keka=gourmet2.webp",
+    stack: [
+      "→ HTML5: Estrutura semântica do catálogo digital, vitrine de sabores, condições de encomenda e regras para eventos.",
+      "→ CSS3: Layout mobile-first em grade limpa com alto contraste e leitura confortável no celular.",
+      "→ JavaScript: Interações de navegação e direcionamento direto para o pedido.",
+      "→ UX & Regra de Negócio: Organização clara de sabores disponíveis, pedido mínimo, antecedência de encomenda e informações de conservação."
+    ],
+    context: "Contexto: Operação real de geladinhos gourmet artesanais.",
+    problem: "Problema / Dor: Clientes perguntavam repetidamente sobre sabores disponíveis, quantidade mínima, prazo de encomenda e como funcionavam pedidos para festas/eventos, tomando tempo de atendimento manual.",
+    solution: "Solução & Valor: Centraliza sabores, regras de encomenda, atendimento a eventos e cuidados de conservação em um catálogo rápido no celular, deixando o pedido mais direto e claro."
+  },
+  zap: {
+    title: "ZApp Automation com IA",
+    topImg: "imagens/zap-automation1.webp",
+    bottomImg: "imagens/zap-automation2.webp",
+    stack: [
+      "→ Python: Script e lógica de processamento de base de contatos via CSV e fluxos de automação.",
+      "→ Streamlit: Painel web em abas (Disparos em Massa, Atendimento com IA e Gerenciar Banco de Dados).",
+      "→ IA (Gemini): Geração de respostas humanizadas e suporte contextualizado ao negócio.",
+      "→ Base de Conhecimento: Editor estruturado para atualizar regras, produtos e informações do negócio."
+    ],
+    context: "Contexto: Ferramenta de automação e apoio ao atendimento.",
+    problem: "Problema / Dor: Reativar clientes antigos na mão via planilhas/CSV e responder dúvidas repetitivas consome tempo e dificulta manter consistência nas informações do negócio.",
+    solution: "Solução & Valor: Reúne importação de base CSV, apoio de atendimento com IA e edição da base de conhecimento em um único painel prático."
+  },
+  velox: {
+    title: "Veloza Express",
+    topImg: "imagens/velox1.webp",
+    bottomImg: "imagens/velox2.webp",
+    stack: [
+      "→ HTML5 & CSS3: Página mobile-first com foco em hierarquia visual, preço em destaque e leitura direta.",
+      "→ JavaScript: Controle e envio do formulário de pedido com campos essenciais.",
+      "→ UX de Conversão: Blocos de benefícios objetivos logo acima do formulário de compra/pedido.",
+      "→ MVP Funcional: Estrutura leve construída para validar fluxo direto de pedido e captura de dados."
+    ],
+    context: "Contexto: MVP funcional de fluxo direto de pedido.",
+    problem: "Problema / Dor: Etapas longas, navegação confusa ou falta de clareza sobre entrega e forma de pagamento fazem o cliente desistir antes de concluir o pedido.",
+    solution: "Solução & Valor: Concentra oferta, condições de envio/pagamento e formulário de pedido em uma única jornada simples e sem atritos no celular."
+  },
+  lshop: {
+    title: "LSHOP Brasil",
+    topImg: "imagens/lshop-br1.webp",
+    bottomImg: "imagens/lshop-br2.webp",
+    stack: [
+      "→ HTML5 & CSS3: Vitrine responsiva mobile-first organizada por coleções e categorias em tema escuro.",
+      "→ JavaScript: Navegação fluida entre seções, vitrines e itens do catálogo.",
+      "→ SEO: Estrutura semântica de títulos, categorias e descrições para melhor indexação e busca.",
+      "→ UX de Catálogo: Diferenciais, coleções e faixas de preço visíveis com escaneabilidade rápida."
+    ],
+    context: "Contexto: Catálogo e vitrine de produtos com foco em organização e SEO.",
+    problem: "Problema / Dor: Quando um catálogo tem várias linhas e categorias, o visitante se perde na rolagem ou não encontra rapidamente o que procura no celular.",
+    solution: "Solução & Valor: Agrupa coleções, diferenciais e categorias de forma visual e escaneável, facilitando a descoberta dos produtos e a clareza da oferta."
+  },
+  guia: {
+    title: "Guia da Região — Zona Leste CG",
+    topImg: "imagens/guia=zl1.webp",
+    bottomImg: "imagens/guia=zl2.webp",
+    stack: [
+      "→ HTML5 & CSS3: Diretório mobile-first com barra de busca, categorias em destaque e cards locais.",
+      "→ JavaScript: Interatividade e filtragem para explorar serviços, vagas, imóveis e gastronomia.",
+      "→ Dados / Integração: Estrutura conectada para organizar e atualizar listagens e conteúdos regionais.",
+      "→ UX Comunitária: Destaque para informativos locais, serviços da região e contato rápido."
+    ],
+    context: "Contexto: Diretório regional voltado à Zona Leste de Campo Grande.",
+    problem: "Problema / Dor: Moradores e comércios locais costumam depender de publicações soltas e dispersas para achar serviços, vagas, imóveis e avisos da região.",
+    solution: "Solução & Valor: Centraliza vagas, imóveis, serviços, gastronomia e informativos comunitários em um só lugar rápido de consultar no celular."
+  }
+};
+
+function openPageExpansion(key) {
+  const item = WEB_AUTO_CASES[key];
+  if (!item) return;
+
+  const box = document.getElementById("pageExpansionBox");
+  const stackReveal = document.getElementById("expansionStackReveal");
+  const badge = document.getElementById("expansionBadge");
+
+  document.getElementById("expansionTitle").textContent = item.title;
+  document.getElementById("expansionTopImg").src = item.topImg;
+  document.getElementById("expansionTopImg").alt = item.title;
+  document.getElementById("expansionBottomImg").src = item.bottomImg;
+  document.getElementById("expansionBottomImg").alt = item.title;
+
+  stackReveal.innerHTML = item.stack
+    .map(line => `<div class="stack-item">${line}</div>`)
+    .join("");
+  stackReveal.classList.remove("open");
+  badge.textContent = "Toque / clique na imagem para ver como foi construído ↓";
+
+  document.getElementById("expansionContext").textContent = item.context;
+  document.getElementById("expansionProblem").textContent = item.problem;
+  document.getElementById("expansionSolution").textContent = item.solution;
+
+  box.classList.add("open");
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function closePageExpansion() {
+  document.getElementById("pageExpansionBox").classList.remove("open");
+}
+
+function toggleExpansionStack() {
+  const panel = document.getElementById("expansionStackReveal");
+  const badge = document.getElementById("expansionBadge");
+  const isOpen = panel.classList.toggle("open");
+  badge.textContent = isOpen
+    ? "Construção revelada (toque novamente para recolher) ↑"
+    : "Toque / clique na imagem para ver como foi construído ↓";
+}
+
+const DESIGN_CASES_DATA = {
+  design1: {
+    title: "Logos, Cardápios & Materiais Gráficos",
+    logoImg: "imagens/CASES-DESIGNE-1.webp",
+    detailImg: "imagens/CASES-DESIGNE-2.webp",
+    arrows: [
+      "Identidade Visual: Construção de logos e assinatura visual reconhecível.",
+      "Cardápios & Peças: Organização de informações, preços e destaques sem poluição.",
+      "Tipografia & Contraste: Legibilidade pensada para telas mobile e impressão.",
+      "Direção de Arte: Coerência visual entre logo, cardápio e divulgação."
+    ],
+    pain: "Resolve o problema de negócios com visuais improvisados ou cardápios confusos, entregando logos e peças gráficas claras que transmitem profissionalismo e facilitam a escolha do cliente."
+  },
+  design2: {
+    title: "Identidade & Peças Visuais",
+    logoImg: "imagens/CASES-DESIGNE-2.webp",
+    detailImg: "imagens/CASES-DESIGNE-3.webp",
+    arrows: [
+      "Composição Visual: Hierarquia entre título, imagem e chamada principal.",
+      "Contraste & Paleta: Leitura confortável em fundos escuros e detalhes de destaque.",
+      "Adaptação Mobile: Elementos proporcionais para visualização rápida no celular.",
+      "Acabamento Gráfico: Alinhamento, margens e respiro visual consistentes."
+    ],
+    pain: "Evita artes carregadas ou sem foco, garantindo que a mensagem principal seja compreendida em poucos segundos tanto nas redes quanto em materiais de apresentação."
+  },
+  design3: {
+    title: "Criação Visual & Divulgação",
+    logoImg: "imagens/CASES-DESIGNE-3.webp",
+    detailImg: "imagens/CASES-DESIGNE-4.webp",
+    arrows: [
+      "Estrutura de Peça: Separação clara entre informação essencial e apoio visual.",
+      "Ritmo & Espaçamento: Respiro entre blocos para evitar cansaço visual.",
+      "Prontidão Digital: Formato pensado para compartilhamento ágil e leitura direta.",
+      "Consistência de Marca: Padronização estética alinhada ao projeto."
+    ],
+    pain: "Ajuda quem precisa divulgar ofertas, serviços ou cardápios com agilidade, mantendo uma estética limpa e coerente em vez de peças soltas sem padrão."
+  },
+  design4: {
+    title: "Direção de Arte & Interface",
+    logoImg: "imagens/CASES-DESIGNE-4.webp",
+    detailImg: "imagens/CASES-DESIGNE-5.webp",
+    arrows: [
+      "Estética & Atmosfera: Escolha de cores, pesos tipográficos e enquadramento.",
+      "Foco no Essencial: Destaque para o elemento principal sem competir com ruído.",
+      "Responsividade Visual: Leitura nítida em diferentes tamanhos de tela.",
+      "Integração Web/Design: Ponte direta entre o olhar gráfico e a interface."
+    ],
+    pain: "Resolve a falta de identidade unificada entre o visual da marca e a presença digital, criando peças que reforçam confiança e clareza na apresentação."
+  },
+  design5: {
+    title: "Cardápios & Materiais Promocionais",
+    logoImg: "imagens/CASES-DESIGNE-5.webp",
+    detailImg: "imagens/CASES-DESIGNE-1.webp",
+    arrows: [
+      "Organização de Conteúdo: Agrupamento lógico de itens, categorias e destaques.",
+      "Escaneabilidade: Facilidade para o cliente bater o olho e encontrar o que quer.",
+      "Identidade Aplicada: Uso coerente de logo, cores e elementos gráficos.",
+      "Praticidade de Uso: Formato funcional para consulta rápida do público."
+    ],
+    pain: "Elimina cardápios e materiais difíceis de ler no celular, organizando as informações de forma direta para melhorar a experiência do cliente e acelerar decisões."
+  }
+};
+
+function openCaseModal(key) {
+  const item = DESIGN_CASES_DATA[key];
+  if (!item) return;
+
+  document.getElementById("modalTitle").textContent = item.title;
+  document.getElementById("modalLogoImg").src = item.logoImg;
+  document.getElementById("modalLogoImg").alt = item.title;
+  document.getElementById("modalDetailImg").src = item.detailImg;
+  document.getElementById("modalDetailImg").alt = item.title;
+  document.getElementById("modalPainText").textContent = item.pain;
+
+  const arrowsContainer = document.getElementById("modalArrowsList");
+  arrowsContainer.innerHTML = "";
+  item.arrows.forEach(text => {
+    const div = document.createElement("div");
+    div.className = "arrow-item";
+    div.innerHTML = `<span class="arrow-pin">→</span><span>${text}</span>`;
+    arrowsContainer.appendChild(div);
+  });
+
+  switchView(1);
+  document.getElementById("caseModalBackdrop").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeCaseModal() {
+  document.getElementById("caseModalBackdrop").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function handleBackdropClick(e) {
+  if (e.target.id === "caseModalBackdrop") {
+    closeCaseModal();
+  }
+}
+
+function switchView(viewNum) {
+  const btn1 = document.getElementById("btnView1");
+  const btn2 = document.getElementById("btnView2");
+  const panel1 = document.getElementById("viewPanel1");
+  const panel2 = document.getElementById("viewPanel2");
+
+  if (viewNum === 1) {
+    btn1.classList.add("active");
+    btn2.classList.remove("active");
+    panel1.classList.add("active");
+    panel2.classList.remove("active");
+  } else {
+    btn2.classList.add("active");
+    btn1.classList.remove("active");
+    panel2.classList.add("active");
+    panel1.classList.remove("active");
+  }
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    closeCaseModal();
+    closePageExpansion();
+  }
+});
+
+// Formulário Integrado ao Sheetmonkey
+document.getElementById('contactForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const res = await fetch('https://api.sheetmonkey.io/form/irCsu4oiUMbdQpT6nKSRUW', {
+    method: 'POST',
+    body: new FormData(e.target)
+  });
+  if (res.ok) alert('Mensagem enviada!');
+});
+</script>
+
+</body>
+</html>
